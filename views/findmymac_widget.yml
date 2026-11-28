@@ -4,6 +4,7 @@ api_url: /module/findmymac/get_stats
 i18n_title: findmymac.widget.title
 listing_link: /show/listing/findmymac/findmymac
 icon: fa-sitemap
+i18n_tooltip: findmymac.widget.tooltip
 buttons:
   - label: Enabled
     i18n_label: enabled

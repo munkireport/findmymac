@@ -1,4 +1,4 @@
-<h2 data-i18n="findmymac.title"></h2>
+<h2><span data-i18n="findmymac.title"></span></h2>
   
 <div id="findmymac-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
@@ -16,8 +16,12 @@ $(document).on('appReady', function(e, lang) {
 
   // Get findmymac data
   $.getJSON( appUrl + '/module/findmymac/get_data/' + serialNumber, function( data ) {
-    if( Object.keys(data).length === 0 ){
+    if( !data || Object.keys(data).length === 0 ){
       $('#findmymac-msg').text(i18n.t('findmymac.not_found'));
+      $('#findmymac-cnt').empty().hide()
+          .removeClass('alert-success alert-warning alert-danger alert-info')
+          .removeAttr('data-mr-badge-pending')
+          .attr('data-mr-badge-from-tab', '1');
     }
     else{
       // Hide
@@ -31,8 +35,22 @@ $(document).on('appReady', function(e, lang) {
             }
 
             if (key == "status"){
-                // Update the tab badge count
-                $('#findmymac-cnt').text(data.status);
+                // Show-menu badge: Enabled=success, Disabled=danger
+                var st = String(data.status || '');
+                var stLower = st.toLowerCase();
+                var stClass = 'alert-info';
+                if (stLower === 'enabled' || stLower === 'on') {
+                    stClass = 'alert-success';
+                } else if (stLower === 'disabled' || stLower === 'off') {
+                    stClass = 'alert-danger';
+                }
+                $('#findmymac-cnt')
+                    .text(st)
+                    .removeClass('alert-success alert-warning alert-danger alert-info')
+                    .addClass(stClass)
+                    .removeAttr('data-mr-badge-pending')
+                    .attr('data-mr-badge-from-tab', '1')
+                    .css('display', '');
             }
 
             if (data[key] == "" || data[key] == null){
@@ -54,6 +72,15 @@ $(document).on('appReady', function(e, lang) {
         }
     }
 
+  }).fail(function() {
+      $('#findmymac-msg').text(i18n.t('error.loading'));
+      $('#findmymac-cnt')
+          .text('?')
+          .removeClass('alert-success alert-warning alert-danger alert-info')
+          .addClass('alert-warning')
+          .removeAttr('data-mr-badge-pending data-mr-badge-from-tab')
+          
+          .css('display', '');
   });
 });
 
