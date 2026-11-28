@@ -1,4 +1,3 @@
-icon: fa-location-arrow
 client_tabs:
     findmymac:
         view: findmymac_tab
